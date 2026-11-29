@@ -187,7 +187,7 @@ function shelf(){const nw=newOnes(),td=todayList(),hd=holdList(),fr=byStage('fre
   if(over){const nch=Math.min(over,24);const wc=ADV[nch]+10;const gl=m.cx-Math.floor((paper+2+wc+2)/2);left=gl;const cL=gl+paper+3-box[0];const cT=m.cy-10-box[1];chip=`<span class="schip" style="left:${cL}px;top:${cT}px;width:${wc}px">+${nch}</span>`}
   const lab=`<span class="slabl" style="left:${left-box[0]}px;top:${m.cy-10-box[1]}px;width:${paper}px">${title}</span>`;
   return `<button type="button" class="sec" data-a="sec" data-k="${k}" aria-label="${esc(aria)}" style="left:${box[0]}px;top:${box[1]}px;width:${box[2]}px;height:${box[3]}px"><span class="pan">${inner}</span><span class="labg">${lab}${chip}</span></button>`};
- const packs=nw.slice(0,2).map((_,i)=>{const p=[{x:44,y:280},{x:112,y:280}][i];const b=BOX.nw;return art('pack',56,46,`left:${p.x-b[0]}px;top:${p.y-b[1]}px`,'새로 들어온 사람, 아직 판정 없음','pk px')}).join('');
+ const packs=nw.slice(0,2).map((_,i)=>{const p=[{x:44,y:276},{x:112,y:276}][i];const b=BOX.nw;return art('pack',56,50,`left:${p.x-b[0]}px;top:${p.y-b[1]}px`,'새로 들어온 사람, 아직 판정 없음','pk px')}).join('');
  h+=`<div class="stallwrap"><div class="stall">${art('stall',376,530,'','','stallbg')}${art('sign',132,38,'','여의도 정육점','signboard px')}
  ${sec('trim','손질할 고기',td,4,td.slice(0,4).map((p,i)=>face(p,SLOT.trim,i,BOX.trim)).join(''))}
  ${sec('nw','새로 들어온 고기',nw,2,packs)}

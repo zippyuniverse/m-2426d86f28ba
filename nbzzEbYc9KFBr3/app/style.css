@@ -929,3 +929,7 @@ label.inp .enterdot{width:34px;height:34px}
 .maddwrap .enterbtn{top:-7px;right:-7px}
 .maddwrap .enterdot{width:22px;height:22px}
 .maddwrap .enterbtn svg{width:12px;height:12px}
+/* 새로 들어온 고기 팩: 가끔 톡 튀어서 눈에 띄게 (두 팩 엇갈림) */
+@keyframes pkHop{0%,78%,100%{transform:translateY(0)}84%{transform:translateY(-4px)}90%{transform:translateY(0)}94%{transform:translateY(-2px)}}
+.stall .pk{animation:pkHop 3.2s steps(1,end) infinite;will-change:transform}
+.stall .pk+.pk{animation-delay:.45s}
