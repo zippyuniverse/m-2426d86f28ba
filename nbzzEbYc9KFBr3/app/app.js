@@ -222,9 +222,9 @@ function toggleBirth(arr,t){const wipe=()=>{for(let k=arr.length-1;k>=0;k--)if(i
 function usedYears(dec){const ys=yearsOfDecade(dec),set=new Set();S.people.forEach(p=>(p.memo||[]).forEach(t=>{if(ys.includes(t))set.add(t)}));return ys.filter(y=>set.has(y))}
 const TCOLORS=['#834AF4','#75C895','#88CBF0','#89D16F','#F4A259','#3F89F6','#7F7CF6','#EE8FC0','#2AAFB3','#A8937F'];
 const MEMO_COLORS=TCOLORS.filter(c=>c.toUpperCase()!=='#7F7CF6');
-function tagInit(){S.tagRecent=S.tagRecent||[];S.tagGroups=S.tagGroups||[];S.tagMove=S.tagMove||{};S.tagGone=S.tagGone||[];S.groupGone=S.groupGone||[];S.groupName=S.groupName||{};S.groupColor=S.groupColor||{};S.customTags=S.customTags||{};ui.tagSel=ui.tagSel||[];
+function tagInit(){S.tagRecent=S.tagRecent||[];S.tagGroups=S.tagGroups||[];S.tagMove=S.tagMove||{};S.tagGone=S.tagGone||[];S.tagKept=S.tagKept||[];S.groupGone=S.groupGone||[];S.groupName=S.groupName||{};S.groupColor=S.groupColor||{};S.customTags=S.customTags||{};ui.tagSel=ui.tagSel||[];
  const base=new Set();GROUPS.forEach(g=>(g[2]||[]).forEach(t=>base.add(t)));let dirty=false;
- Object.keys(S.customTags).forEach(g=>{const next=(S.customTags[g]||[]).filter(t=>{if(!base.has(t)||tagUsed(t))return true;dirty=true;return false});if(next.length!==(S.customTags[g]||[]).length)S.customTags[g]=next});
+ Object.keys(S.customTags).forEach(g=>{const next=(S.customTags[g]||[]).filter(t=>{if(!base.has(t)||tagUsed(t)||S.tagKept.includes(t))return true;dirty=true;return false});if(next.length!==(S.customTags[g]||[]).length)S.customTags[g]=next});
  if(dirty)save()}
 function tagUsed(t){return S.people.some(p=>(p.memo||[]).includes(t)||(p.rep||[]).includes(t))}
 function tagMine(t){const g=groupOf(t);return !!(g&&(S.customTags[g]||[]).includes(t))||tagUsed(t)}
@@ -238,10 +238,12 @@ function isRepTag(t){return REP_POS.includes(t)||REP_NEG.includes(t)}
 function tagHit(t,q){return !q||t.toLowerCase().includes(q)}
 function pill(t,kind){const on=(ui.tagSel||[]).includes(t);const rep=kind==='rep'||isRepTag(t);const neg=REP_NEG.includes(t);const g=groupOf(t);const col=(memoGroupList().find(x=>x.key===g)||{}).color||'#E6E6E6';
  const lock=ui.tagEdit&&rep;
- const cls=['tpill',on?'on':'',rep?'rep':'',neg?'neg':'',lock?'lock':''].filter(Boolean).join(' ');
+ const cls=['tpill',on?'on':'',rep?'rep':'',neg?'neg':'',lock?'lock':'',ui.tagFlash===t?'flash':''].filter(Boolean).join(' ');
  return `<button type="button" class="${cls}" style="--gc:${col};--a3:${a3(col)}" data-a="tsel" data-t="${esc(t)}" data-k="${rep?'rep':'memo'}" aria-pressed="${on}" ${lock?'disabled':''}>${esc(t)}</button>`}
 function onTagPage(){const v=nav[nav.length-1];return !!(v&&v.v==='tags')}
-function commitTagMadd(inp,cancel){if(!inp||inp._done)return;inp._done=1;const g=inp.dataset.g;ui.memoAdd=null;ui.memoAddFresh=null;const v=cancel?'':(inp.value||'').trim().slice(0,20);if(v&&g&&g!=='생년'&&!isRepTag(v)&&!groupOf(v)){S.tagGone=S.tagGone.filter(x=>x!==v);S.customTags[g]=S.customTags[g]||[];if(!S.customTags[g].includes(v))S.customTags[g].push(v);save()}render('same')}
+function shownInGroup(g){const grp=memoGroupList().find(x=>x.key===g);if(!grp)return [];return grp.key==='생년'?presentDecades().filter(tagMine):tagsIn(grp).filter(tagMine)}
+function flashTag(t){const el=[...document.querySelectorAll('.tagpage .tbox-memo .tpill')].find(b=>b.dataset.t===t);if(!el)return;el.classList.add('flash');el.scrollIntoView({block:'nearest',inline:'nearest'})}
+function commitTagMadd(inp,cancel){if(!inp||inp._done)return;inp._done=1;const g=inp.dataset.g;ui.memoAdd=null;ui.memoAddFresh=null;const v=cancel?'':(inp.value||'').trim().slice(0,20);if(!v||!g||g==='생년'){render('same');return}if(shownInGroup(g).includes(v)){ui.tagFlash=v;render('same');flashTag(v);clearTimeout(ui._flashT);ui._flashT=setTimeout(()=>{ui.tagFlash=null},700);return}if(isRepTag(v)){render('same');return}const home=groupOf(v);if(home&&home!==g){render('same');return}S.tagGone=S.tagGone.filter(x=>x!==v);S.tagKept=S.tagKept||[];if(!S.tagKept.includes(v))S.tagKept.push(v);S.customTags[g]=S.customTags[g]||[];if(!S.customTags[g].includes(v))S.customTags[g].push(v);save();render('same')}
 function commitTagGadd(inp,cancel){if(!inp||inp._done)return;const name=cancel?'':(inp.value||'').trim().slice(0,10);if(!name){inp._done=1;ui.gadd=null;render('same');return}if(memoGroupList().some(g=>g.name===name||g.key===name)){toast('이미 있는 그룹이에요');return}inp._done=1;ui.gadd=null;const color=nextMemoColor();S.tagGroups.push({name,color});S.customTags[name]=[];save();render('same')}
 function tags(){tagInit();const sel=ui.tagSel;const n=tagMatch(sel).length;const edit=!!ui.tagEdit;const showEdit=!sel.length;
  const chips=sel.map(t=>`<button type="button" class="tschip" data-a="tsel" data-t="${esc(t)}" aria-label="${esc(t)} 빼기">${esc(t)} <span aria-hidden="true">×</span></button>`).join('');
@@ -282,11 +284,11 @@ function drawTagSheet(){tagInit();const sel=ui.tagSel.slice();const L=tagMatch(s
 function tagFit(){const sc=$('#tbchips');if(!sc||!ui.tagScroll)return;sc.scrollLeft=sc.scrollWidth;ui.tagScroll=0}
 function tagRemember(){tagInit();ui.tagSel.forEach(t=>{S.tagRecent=S.tagRecent.filter(x=>x!==t);S.tagRecent.unshift(t)});S.tagRecent=S.tagRecent.filter(t=>!S.tagGone.includes(t)).slice(0,12);save()}
 function dropTag(t){S.people.forEach(p=>{p.memo=(p.memo||[]).filter(x=>x!==t)});Object.keys(S.customTags).forEach(g=>{S.customTags[g]=(S.customTags[g]||[]).filter(x=>x!==t)});
- delete S.tagMove[t];if(!S.tagGone.includes(t))S.tagGone.push(t);S.tagRecent=S.tagRecent.filter(x=>x!==t);ui.tagSel=ui.tagSel.filter(x=>x!==t)}
+ delete S.tagMove[t];if(S.tagKept)S.tagKept=S.tagKept.filter(x=>x!==t);if(!S.tagGone.includes(t))S.tagGone.push(t);S.tagRecent=S.tagRecent.filter(x=>x!==t);ui.tagSel=ui.tagSel.filter(x=>x!==t)}
 function memoNames(){const s=[];memoGroupList().forEach(g=>tagsIn(g).forEach(t=>{if(!s.includes(t))s.push(t)}));return s}
 function renameTag(old,neu){const g=groupOf(old);S.people.forEach(p=>{p.memo=(p.memo||[]).map(t=>t===old?neu:t);p.memo=[...new Set(p.memo)]});
  Object.keys(S.customTags).forEach(k=>{S.customTags[k]=(S.customTags[k]||[]).map(t=>t===old?neu:t)});if(S.tagMove[old]){S.tagMove[neu]=S.tagMove[old];delete S.tagMove[old]}
- if(g){S.customTags[g]=S.customTags[g]||[];if(!S.customTags[g].includes(neu))S.customTags[g].push(neu)}if(!S.tagGone.includes(old))S.tagGone.push(old);S.tagGone=S.tagGone.filter(t=>t!==neu);
+ if(g){S.customTags[g]=S.customTags[g]||[];if(!S.customTags[g].includes(neu))S.customTags[g].push(neu)}if(S.tagKept&&S.tagKept.includes(old)){S.tagKept=S.tagKept.filter(t=>t!==old);if(!S.tagKept.includes(neu))S.tagKept.push(neu)}if(!S.tagGone.includes(old))S.tagGone.push(old);S.tagGone=S.tagGone.filter(t=>t!==neu);
  S.tagRecent=S.tagRecent.map(t=>t===old?neu:t);ui.tagSel=ui.tagSel.map(t=>t===old?neu:t)}
 function mergeTag(a,b){if(!a||!b||a===b||isRepTag(a)||isRepTag(b))return;S.people.forEach(p=>{if((p.memo||[]).includes(a)){p.memo=p.memo.filter(t=>t!==a);if(!p.memo.includes(b))p.memo.push(b)}});dropTag(a)}
 function birthTag(t){return groupOf(t)==='생년'}
