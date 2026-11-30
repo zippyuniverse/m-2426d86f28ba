@@ -251,7 +251,7 @@ function tags(){tagInit();const sel=ui.tagSel;const n=tagMatch(sel).length;const
  const editBtn=showEdit?`<button type="button" class="teditlink" data-a="${edit?'teditdone':'tedit'}">${edit?'편집 끝내기':'전체 편집'}</button>`:'';
  let h=`<div class="scr tagpage${sel.length?' hasbar':''}${showEdit?' has-tedit':''}"><div class="hd"><h1>태그</h1>${info('tags')}<span class="sp"></span>${saltChip()}</div>${editBtn}<p class="thlead">여러 개 고르면 모두 붙은 사람만 찾아요</p>
  <div class="tbox tbox-recent tbox-first"><div class="trecent"><b>최근 검색 태그</b><button type="button" class="tclearh" data-a="treclear" ${recent.length?'':'disabled'}>최근 기록 삭제</button></div>
- ${recent.length?`<div class="chips tpills">${recent.map(t=>pill(t)).join('')}</div>`:'<p class="thint">아직 검색한 태그가 없어요</p>'}</div>`;
+ ${recent.length?`<div class="chips tpills">${recent.map(t=>pill(t)).join('')}</div>`:'<p class="thint">아직 검색한 태그가 없어요</p>'}</div><img class="taghang" src="art/tag_hanging_meats.png" alt="" aria-hidden="true">`;
  h+=`<div class="tbox tbox-memo"><div class="tsec"><b>메모 태그</b><span class="phsub"> · 나만 봐요</span></div>`;
  if(edit)h+=`<p class="thint">메모 태그를 누르면 이름을 바꾸거나 지울 수 있어요. ⋯를 누르면 그룹을 바꿀 수 있어요.</p>`;
  memoGroupList().forEach(g=>{let ts=g.key==='생년'?presentDecades().filter(tagMine):tagsIn(g).filter(tagMine);const more=edit?`<button type="button" class="t7more" data-a="tmore" data-g="${esc(g.key)}" aria-label="그룹 메뉴">⋯</button>`:'';
