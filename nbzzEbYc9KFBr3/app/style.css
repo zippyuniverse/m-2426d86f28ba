@@ -345,15 +345,15 @@ nav.tab button.vt{color:transparent}nav.tab button.vt>*{visibility:hidden}
 html.vlock,html.vlock body{overflow:hidden}
 #app:has(~ #vlayer.on){}
 .vd{min-height:100vh;box-sizing:border-box;padding:calc(var(--sat) + 8px) 20px calc(var(--sab) + 40px);color:#EDE7DA;background:radial-gradient(120% 60% at 50% 22%,#1c1a17 0,#0f0e0d 55%,#0b0b0b 100%);max-width:480px;margin:0 auto}
-.vd .vtop{display:flex;align-items:center;height:48px;margin:0 -10px}
+.vd .vtop{display:flex;align-items:center;justify-content:flex-start;height:48px;margin:0 -10px;gap:0}
 .vd .vback{position:relative;flex:none;width:48px;height:48px;margin-left:-2px;margin-right:-2px;padding:0;border:0;background:transparent;color:#EDE7DA;display:flex;align-items:center;justify-content:center}
 .vd .vback svg{display:block;width:24px;height:24px}
 .vd .vback:before{content:"";position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:transparent;pointer-events:none}
 .vd .vback:active{transform:none;filter:none}
 .vd .vback:active:before{background:rgba(255,255,255,.14)}
 .vd .vback:focus-visible{outline:2px solid #EDE7DA;outline-offset:2px}
-.vd .vtop h1{flex:1;text-align:center;margin:0;font-size:1rem;font-weight:700;letter-spacing:.24em;padding-left:.24em;color:#EDE7DA}
-.vd .info{width:44px;height:44px;border:0;background:none;color:#8C8577;display:flex;align-items:center;justify-content:center}
+.vd .vtop h1{flex:none;text-align:left;margin:0;font-size:24px;font-weight:800;line-height:1.2;letter-spacing:0;padding-left:0;color:#EDE7DA}
+.vd .info{width:44px;height:44px;margin-left:-6px;margin-right:0;border:0;background:none;color:#8C8577;display:flex;align-items:center;justify-content:center}
 .vd .info{font-size:0}.vd .info:after{content:"i";font-size:.8rem;width:20px;height:20px;border:1.5px solid #6E685D;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#8C8577}
 .vd .testbar{background:none;color:#8C8577;font-size:.7rem;text-align:center;margin:2px 0 14px;padding:0;border:0}
 .vd h2{color:#EDE7DA}.vd .note,.vd .small{color:#A79F8E!important}.vd p{color:#D8D0C0}
@@ -373,6 +373,35 @@ html.vlock,html.vlock body{overflow:hidden}
 .cert .chips{justify-content:center;margin-top:16px}
 .vd .chip{border:1px solid #4A4234;color:#E6DFD0;background:#16140f}.vd .chip.neg{border-color:#6B2A2D;color:#F0A3A6;background:#1d1112}
 .cert .upd{font-size:.7rem;color:#8C8577;margin-top:16px}
+.cert.n128{position:relative;box-sizing:border-box;text-align:center;background:#FFFDF8;color:#1A1A1A;border:3px solid #5A3520;border-radius:2px;padding:24px 26px 28px;box-shadow:0 18px 36px rgba(0,0,0,.45);overflow:visible}
+.cert.n128 .n128-frame{position:absolute;left:0;top:0;right:0;bottom:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated;image-rendering:crisp-edges}
+.cert.n128 .n128-flourish{position:absolute;top:24px;width:36px;height:36px;image-rendering:pixelated;image-rendering:crisp-edges;pointer-events:none;z-index:2}
+.cert.n128 .n128-flourish.tl{left:24px}
+.cert.n128 .n128-flourish.tr{right:24px;transform:scaleX(-1)}
+.cert.n128 .n128-topspace{height:44px}
+.cert.n128 .n128-docno{text-align:left;margin:2px 4px 0;font-size:11px;font-weight:400;letter-spacing:.08em;color:#525252;line-height:1.4}
+.cert.n128 .n128-title{margin:18px 2px 8px;font-size:30px;font-weight:800;line-height:1.3;letter-spacing:.12em;padding-left:.12em;color:#1A1A1A}
+.cert.n128 .n128-div{width:48px;height:8px;margin:6px auto 18px;image-rendering:pixelated}
+.cert.n128 .when{margin-top:12px;font-size:12px;font-weight:400;color:#525252;line-height:1.45}
+.cert.n128 .rule,.cert.n128 .halo{display:none}
+.cert.n128 .n128-body{margin:16px 6px 2px;font-size:15px;font-weight:400;line-height:1.8;letter-spacing:.04em;color:#1A1A1A;text-align:center}
+.cert.n128 .hero{position:relative;width:220px;height:220px;margin:8px auto 0}
+.cert.n128 .hero img{position:absolute;left:20px;top:8px;width:180px;height:180px;object-fit:contain;filter:none}
+.cert.n128 .vstamp{position:absolute;right:-20px;bottom:8px;width:80px;height:80px;background:transparent}
+.cert.n128 .vstamp .stamp,.cert.n128 .vstamp .stamp svg{width:80px;height:80px}
+.cert.n128 .grade{margin-top:8px;font-size:1.6rem;font-weight:800;color:#1A1A1A}
+.cert.n128 .pers{margin-top:10px;font-size:14px;font-weight:400;color:#525252}
+.cert.n128 .pers b{color:#1A1A1A;font-weight:700}
+.cert.n128 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px;padding:0 4px 4px}
+.cert.n128 .chips .chip,.cert.n128 .chips .chip.sm{display:inline-flex;align-items:center;height:32px;min-height:32px;min-width:44px;padding:0 13px;border:0;border-radius:999px;background:#FFE38A;color:#1A1A1A;font-size:14px;font-weight:700;line-height:1;box-shadow:inset 0 0 0 2px #1A1A1A,2px 2px 0 #1A1A1A}
+.cert.n128 .chips .chip.neg{color:#5A3A3A;background:#FFE38A;box-shadow:inset 0 0 0 2px #D93A44,2px 2px 0 #1A1A1A}
+.cert.n128 .upd{margin-top:16px;font-size:12px;font-weight:400;color:#525252}
+.cert.n128 .n128-issue{margin:26px 8px 8px;text-align:center}
+.cert.n128 .n128-date{font-size:13px;font-weight:400;letter-spacing:.12em;padding-left:.12em;color:#1A1A1A;line-height:1.5}
+.cert.n128 .n128-issuer-wrap{position:relative;display:inline-block;margin-top:10px;padding:6px 0}
+.cert.n128 .n128-issuer{display:inline-block;font-size:17px;font-weight:700;letter-spacing:.22em;padding-left:.22em;color:#1A1A1A;line-height:1.4;vertical-align:middle}
+.cert.n128 .n128-seal{position:absolute;left:100%;top:50%;transform:translateY(-42%);box-sizing:border-box;width:52px;height:52px;padding:5px;background:#C8333D;box-shadow:inset 0 0 0 3px #C8333D,inset 0 0 0 5px #FFFDF8,0 1px 0 #9B1E28;display:flex;align-items:center;justify-content:center;z-index:3;pointer-events:none}
+.cert.n128 .n128-seal img{width:32px;height:32px;object-fit:contain;image-rendering:pixelated;display:block}
 .vd .sw{border:1px solid #2A2620;border-radius:12px;background:#121110;padding:14px 16px;margin-top:18px}
 .vd .sw b{color:#EDE7DA}.vd .sw span{color:#8C8577}
 .vd .tog{background:#3A3630}.vd .tog.on{background:var(--red)}
