@@ -251,7 +251,7 @@ function tags(){tagInit();const sel=ui.tagSel;const n=tagMatch(sel).length;const
  const editBtn=showEdit?`<button type="button" class="teditlink" data-a="${edit?'teditdone':'tedit'}">${edit?'편집 끝내기':'전체 편집'}</button>`:'';
  let h=`<div class="scr tagpage${sel.length?' hasbar':''}${showEdit?' has-tedit':''}"><div class="hd"><h1>태그</h1>${info('tags')}<span class="sp"></span>${saltChip()}</div>${editBtn}<p class="thlead">여러 개 고르면 모두 붙은 사람만 찾아요</p>
  <div class="tbox tbox-recent tbox-first"><div class="trecent"><b>최근 검색 태그</b><button type="button" class="tclearh" data-a="treclear" ${recent.length?'':'disabled'}>최근 기록 삭제</button></div>
- ${recent.length?`<div class="chips tpills">${recent.map(t=>pill(t)).join('')}</div>`:'<p class="thint">아직 검색한 태그가 없어요</p>'}</div><img class="taghang" src="art/tag_hanging_meats.png" alt="" aria-hidden="true">`;
+ ${recent.length?`<div class="chips tpills">${recent.map(t=>pill(t)).join('')}</div>`:'<p class="thint">아직 검색한 태그가 없어요</p>'}</div><img class="taghang" src="art/tag_trays.svg" alt="" aria-hidden="true">`;
  h+=`<div class="tbox tbox-memo"><div class="tsec"><b>메모 태그</b><span class="phsub"> · 나만 봐요</span></div>`;
  if(edit)h+=`<p class="thint">메모 태그를 누르면 이름을 바꾸거나 지울 수 있어요. ⋯를 누르면 그룹을 바꿀 수 있어요.</p>`;
  memoGroupList().forEach(g=>{let ts=g.key==='생년'?presentDecades().filter(tagMine):tagsIn(g).filter(tagMine);const more=edit?`<button type="button" class="t7more" data-a="tmore" data-g="${esc(g.key)}" aria-label="그룹 메뉴">⋯</button>`:'';
@@ -317,15 +317,40 @@ function verdictBody(n,pub){const R=fakeRaters(n);const g=mode(R.map(r=>r.g)),pe
  <div style="margin-top:16px"><img class="em-big" src="emoji/p${pe}.svg"></div><div style="margin-top:6px">사람들이 꼽은 대표 성격 · <b>${PERS[pe]} 타입</b></div>
  <div class="chips" style="justify-content:center;margin-top:14px">${tg.map(t=>`<span class="chip sm ${REP_NEG.includes(t)?'neg':''}">${esc(t)}</span>`).join('')}</div>
  <div class="small" style="margin-top:12px">결과는 매주 토요일 오전 9시에 갱신돼요</div></div>`}
+function cornerMark(){let r='';for(let y=0;y<36;y++)for(let x=0;x<36;x++){if(x<2||y<2||(x>=5&&x<7&&y>=5)||(y>=5&&y<7&&x>=5))r+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" shape-rendering="crispEdges"><g fill="#5A3520">${r}</g></svg>`)}
+function meanderURI(w,h){const M=['####################','#........#.........#','#.######.#.#######.#','#.#....#.#.#.....#.#','#.#.##.#.#.#.###.#.#','#.#.#..#.#.#.#.#.#.#','#.#.#..###.#.#.#.#.#','#.#.#......#.#.#.#.#','#.#.########.#.#.###','####################'];
+ const rot=(mat,dir)=>{const H=mat.length,W=mat[0].length,o=Array.from({length:W},()=>Array(H).fill('.'));mat.forEach((row,y)=>[...row].forEach((ch,x)=>{if(dir<0)o[W-1-x][y]=ch;else o[x][H-1-y]=ch}));return o.map(r=>r.join(''))};
+ const c=document.createElement('canvas');c.width=w;c.height=h;const px=c.getContext('2d');px.fillStyle='#5A3520';
+ const blit=(mat,x0,y0,maxw,maxh)=>{for(let y=0;y<mat.length;y++){if(maxh!=null&&y>=maxh)break;for(let x=0;x<mat[y].length;x++){if(maxw!=null&&x>=maxw)break;if(mat[y][x]==='#'&&x0+x>=0&&y0+y>=0&&x0+x<w&&y0+y<h)px.fillRect(x0+x,y0+y,1,1)}}};
+ const inset=12,th=10,tw=20,hlen=w-2*inset-2*th,vlen=h-2*inset-2*th;
+ const stampH=(tile,x0,y0,len)=>{for(let x=0;x<len;x+=tw)blit(tile,x0+x,y0,len-x,null)};
+ const stampV=(tile,x0,y0,len)=>{for(let y=0;y<len;y+=tile.length)blit(tile,x0,y0+y,null,len-y)};
+ stampH(M,inset+th,inset,hlen);stampH(M,inset+th,h-inset-th,hlen);stampV(rot(M,-1),inset,inset+th,vlen);stampV(rot(M,1),w-inset-th,inset+th,vlen);
+ const tl=M.map(r=>r.slice(0,th)),tr=tl.map(r=>[...r].reverse().join('')),bl=tl.slice().reverse(),br=bl.map(r=>[...r].reverse().join(''));
+ blit(tl,inset,inset);blit(tr,w-inset-th,inset);blit(bl,inset,h-inset-th);blit(br,w-inset-th,h-inset-th);return c.toDataURL()}
+function fitCert(){const cert=document.querySelector('#vlayer .cert.n128');if(!cert)return;cert.style.paddingBottom='';
+ const w=Math.round(cert.clientWidth),baseH=Math.round(cert.clientHeight);if(w<40||baseH<40)return;
+ const inset=12,th=10,tw=20,vlen=baseH-2*inset-2*th,rem=((vlen%tw)+tw)%tw,pad=rem===0?0:tw-rem;
+ const basePad=parseFloat(getComputedStyle(cert).paddingBottom)||0;
+ if(pad)cert.style.paddingBottom=(basePad+pad)+'px';
+ const frame=cert.querySelector('.n128-frame');if(frame)frame.src=meanderURI(w,Math.round(cert.clientHeight));
+ const issuer=cert.querySelector('.n128-issuer'),seal=cert.querySelector('.n128-seal'),wrap=cert.querySelector('.n128-issuer-wrap');
+ if(!issuer||!seal||!wrap||!issuer.firstChild)return;const text=issuer.firstChild,str=text.textContent||'',last=str.length-1;if(last<0)return;
+ const range=document.createRange();range.setStart(text,last);range.setEnd(text,last+1);const gr=range.getBoundingClientRect(),wr=wrap.getBoundingClientRect();
+ const ls=parseFloat(getComputedStyle(issuer).letterSpacing)||0,inkW=Math.max(1,gr.width-ls),inkRight=gr.right-ls;
+ seal.style.left=(inkRight-inkW*0.4-wr.left)+'px';seal.style.right='auto'}
 function verdictCert(n){const R=fakeRaters(n);const g=mode(R.map(r=>r.g)),pe=mode(R.map(r=>r.p));const c={};R.forEach(r=>new Set(r.r).forEach(t=>c[t]=(c[t]||0)+1));
- const tg=Object.keys(c).filter(t=>c[t]>=3);const sat=S.day-((dateOf(S.day).getDay()+1)%7);
- return `<div class="cert"><div class="tb2">테스트용 예시</div><div class="when">${mdw(sat)} 기준 · 평가 5명 이상 · 익명 종합</div><div class="rule"></div><div class="hero"><div class="halo"></div><img src="emoji/p${pe}.svg" alt=""><div class="vstamp">${stamp(g)}</div></div><div class="grade">${GR[g][0]} ${GR[g][1]}</div><div class="pers">사람들이 꼽은 대표 성격 · <b>${PERS[pe]} 타입</b></div><div class="chips">${tg.map(t=>`<span class="chip sm ${REP_NEG.includes(t)?'neg':''}">${esc(t)}</span>`).join('')}</div><div class="upd">결과는 매주 토요일 오전 9시에 갱신돼요</div></div>`}
-function verdict(){let h=`<div class="vd"><div class="vtop"><button type="button" class="vback" data-a="vback" aria-label="뒤로가기">${BACK}</button><h1>내 판정서</h1>${info('verdict')}</div><div class="testbar">테스트용 예시 · 휴대폰 번호 인증은 건너뛰어요</div>`;
- if(!S.accepted)return h+`<h2 style="margin-top:20px">내 판정서 받기</h2><p class="note" style="font-size:0.8824rem;color:var(--ink)">평가가 5명 이상 모이면 익명 종합 결과만 볼 수 있어요. 누가 평가했는지는 알 수 없어요.</p>${S.reopen?'<p class="note">평가자들이 남긴 예전 평가까지 모두 다시 모여요.</p>':''}
+ const tg=Object.keys(c).filter(t=>c[t]>=3);const sat=S.day-((dateOf(S.day).getDay()+1)%7);const mark=cornerMark();
+ const div=`<svg xmlns="http://www.w3.org/2000/svg" width="48" height="8" viewBox="0 0 48 8" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="3" width="16" height="2" fill="#5A3520"/><rect x="28" y="3" width="16" height="2" fill="#5A3520"/><rect x="22" y="2" width="4" height="4" fill="#5A3520"/><rect x="23" y="1" width="2" height="6" fill="#5A3520"/></svg>`;
+ return `<div class="cert n128"><img class="n128-frame" alt="" aria-hidden="true"><img class="n128-flourish tl" src="${mark}" alt="" aria-hidden="true"><img class="n128-flourish tr" src="${mark}" alt="" aria-hidden="true"><div class="n128-topspace" aria-hidden="true"></div><div class="n128-docno">제 2026-1024 호</div><h2 class="n128-title">여의도 등급판정서</h2><div class="n128-div" aria-hidden="true">${div}</div><div class="when">${mdw(sat)} 기준 · 평가 5명 이상 · 익명 종합</div><p class="n128-body">위 사람의 등급을 아래와 같이 판정합니다.</p><div class="hero"><img src="emoji/p${pe}.svg" alt=""><div class="vstamp">${stamp(g)}</div></div><div class="grade">${GR[g][0]} ${GR[g][1]}</div><div class="pers">사람들이 꼽은 대표 성격 · <b>${PERS[pe]} 타입</b></div><div class="chips">${tg.map(t=>`<span class="chip sm ${REP_NEG.includes(t)?'neg':''}">${esc(t)}</span>`).join('')}</div><div class="upd">결과는 매주 토요일 오전 9시에 갱신돼요</div><div class="n128-issue"><div class="n128-date">2026년 10월 24일</div><div class="n128-issuer-wrap"><span class="n128-issuer">여의도 정육점</span><div class="n128-seal" aria-hidden="true"><img src="emoji/p${pe}.svg" alt=""></div></div></div></div>`}
+function verdict(){const head=`<div class="vd"><div class="vtop"><button type="button" class="vback" data-a="vback" aria-label="뒤로가기">${BACK}</button><h1>내 판정서</h1>${info('verdict')}</div>`;
+ const bar=`<div class="testbar">테스트용 예시 · 휴대폰 번호 인증은 건너뛰어요</div>`;
+ if(!S.accepted)return head+bar+`<h2 style="margin-top:20px">내 판정서 받기</h2><p class="note" style="font-size:0.8824rem;color:var(--ink)">평가가 5명 이상 모이면 익명 종합 결과만 볼 수 있어요. 누가 평가했는지는 알 수 없어요.</p>${S.reopen?'<p class="note">평가자들이 남긴 예전 평가까지 모두 다시 모여요.</p>':''}
   <label class="inp">이 번호를 언제부터 쓰셨나요?<input value="2019년 3월" readonly></label><div class="small" style="margin-top:6px">이 날짜 전에 쌓인 평가는 판정서에 넣지 않아요.</div><div style="height:20px"></div><button class="btn-r" data-a="accept">판정서 받기 시작</button></div>`;
+ let h=head+bar;
  if(S.verdictN<5)h+=`<div class="vcard" style="margin-top:12px"><p style="line-height:1.6;margin:0 0 14px">판정 대기 중이에요. 등급 평가가 5명 미만이라 아직 보여드릴 수 없어요. 여의도 정육점을 주변에 알려주면 더 빨리 판정돼요!</p><button class="btn-r" data-a="invite">초대 링크 보내기</button><div class="small" style="margin-top:8px">링크에는 내 번호·계정 정보가 담기지 않아요.</div><div class="small" style="margin-top:12px">결과는 매주 토요일 오전 9시에 갱신돼요</div></div>
   <div class="sw" style="margin-top:16px"><div class="grow"><b>판정서 공개</b><span>판정서가 열리면 공개할 수 있어요.</span></div><span class="tog" style="opacity:.4"></span></div>`;
- else h+=`<div style="margin-top:12px">${verdictCert(S.verdictN)}</div><div class="sw" style="margin-top:16px"><div class="grow"><b>판정서 공개</b><span>${S.pub?'내 번호를 아는 앱 사용자에게 보여지고 있어요. 누가 봤는지는 알려드리지 않아요.':'켜면 내 번호를 아는 앱 사용자가 이 판정서를 볼 수 있어요.'}</span></div><button class="tog ${S.pub?'on':''}" data-a="pubtog"></button></div>`;
+ else{requestAnimationFrame(fitCert);h=head+`<div style="margin-top:12px">${verdictCert(S.verdictN)}</div><div class="sw" style="margin-top:16px"><div class="grow"><b>판정서 공개</b><span>${S.pub?'내 번호를 아는 앱 사용자에게 보여지고 있어요. 누가 봤는지는 알려드리지 않아요.':'켜면 내 번호를 아는 앱 사용자가 이 판정서를 볼 수 있어요.'}</span></div><button class="tog ${S.pub?'on':''}" data-a="pubtog"></button></div>`}
  return h+`<button class="link-red" data-a="closev">판정서 닫기</button></div>`}
 function pubVerdict(v){return `<div class="scr"><div class="hd"><button type="button" class="back" data-a="back" aria-label="뒤로가기">${BACK}</button><h1 style="font-size:1.1765rem">공개된 판정서</h1></div>${verdictBody(7,true)}<p class="note">부정 태그는 공개된 판정서에 보이지 않아요.</p></div>`}
 
