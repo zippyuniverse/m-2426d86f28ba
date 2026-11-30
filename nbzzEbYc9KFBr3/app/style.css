@@ -801,15 +801,15 @@ nav.tab button.vt:focus-visible{outline:2px solid #C9A96E;outline-offset:-4px;bo
 .tagpage .chips.tpills{align-items:center}
 
 /* 2) 세 섹션 상자 */
-.tagpage .tbox{background:#fff;border:2px solid #1a1a1a;border-radius:16px;box-shadow:2px 2px 0 #1a1a1a;margin:16px 0 0;overflow:visible;box-sizing:border-box}
+.tagpage .tbox{background:#fff;border:1px solid #DADADA;border-radius:14px;box-shadow:none;margin:16px 0 0;overflow:visible;box-sizing:border-box}
 .tagpage .tbox-first{margin-top:14px}
-.tagpage .tbox-recent{padding:12px 14px}
+.tagpage .tbox-recent{padding:13px 15px}
 .tagpage .tbox-recent .trecent{margin:0;min-height:0}
 .tagpage .tbox-recent .trecent b{font-size:15px;font-weight:900}
 .tagpage .tbox-recent .tclearh{color:#767676;font-size:12px;font-weight:400;height:auto;padding:0}
 .tagpage .tbox-recent .thint{margin:2px 0 0;color:#767676;font-size:13px}
-.tagpage .tbox-memo{padding:4px 14px 6px}
-.tagpage .tbox-rep{padding:14px}
+.tagpage .tbox-memo{padding:5px 15px 7px}
+.tagpage .tbox-rep{padding:15px}
 .tagpage .tbox .tsec{margin:10px 0 2px;min-height:0}
 .tagpage .tbox-rep .tsec{margin:0 0 12px}
 .tagpage .tbox .tsec b{font-size:17px;font-weight:900}
