@@ -153,6 +153,7 @@ fieldset.box.mine>.kv{border-top:0}
 .kv:first-child{border-top:0}
 .kv .k{color:var(--sub)}
 .pdetail .kv .k{font-size:14px;font-weight:400}
+.pdetail .kv[data-f="cycle"] .k .cycv { font-weight: 700; }
 .pdetail .kv.ro > span{font-size:14px;font-weight:400}
 .kv .v{font-weight:600;text-align:right;max-width:65%}
 .kv .v:after{content:' ›';color:#AAA}
