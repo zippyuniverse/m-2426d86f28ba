@@ -832,6 +832,8 @@ nav.tab button.vt:focus-visible{outline:2px solid #C9A96E;outline-offset:-4px;bo
 /* 태그 탭 고른 칩: 검정 채움 · 흰 글씨 · 같은 테두리·그림자 */
 .tagpage .tpill.on{color:#fff}
 .tagpage .tpill.on:before{background:#1a1a1a;box-shadow:inset 0 0 0 2px #1a1a1a,2px 2px 0 #1a1a1a}
+@keyframes tagFlash{0%,100%{box-shadow:inset 0 0 0 2px #1a1a1a,2px 2px 0 #1a1a1a}45%{box-shadow:inset 0 0 0 2px var(--red),2px 2px 0 var(--red)}}
+.tagpage .tpill.flash:before{animation:tagFlash .6s ease}
 .tagpage .tcard .tpill.on:not(.rep):before,.tagpage .chips.tpills .tpill.on:not(.rep):before{background:#1a1a1a} /* [keep-live] selected memo pill stays black; without this the memo :before rule (higher specificity) keeps it pastel under white text */
 .tagpage .tpill.rep.neg.on{color:#fff} /* [keep-live] selected negative 평판 stays white text on black (live line 610) */
 .tagpage .tpill.rep.lock,.tagpage .tpill.rep.neg.lock{color:#525252} /* [keep-live] 전체 편집 locked 평판 keeps live grey (live 612–613) */
