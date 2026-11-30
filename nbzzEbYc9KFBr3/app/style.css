@@ -864,7 +864,7 @@ nav.tab button.vt:focus-visible{outline:2px solid #C9A96E;outline-offset:-4px;bo
 /* + 추가 */
 .box .grp .chip.sm.dash,.sheet .sbody .grp .chip.sm.dash{box-sizing:border-box;height:30px;min-height:30px;border:2px dashed #a3a3a3;border-radius:999px;background:#fff;color:#6e6e6e;font-size:13px;font-weight:700;padding:0 12px;box-shadow:none}
 .box .grp .chip.sm.rec:not(.on),.sheet .sbody .grp .chip.sm.rec:not(.on){box-sizing:border-box;height:30px;min-height:30px;border:1px dashed #C9C2B6;border-radius:999px;background:#fff;color:#555;font-size:14px;font-weight:400;padding:0 8.5px;box-shadow:none}
-.box .grp>.chips>.dash.lead,.sheet .sbody .grp>.chips>.dash.lead,.box .grp>.chips>.maddwrap.lead,.sheet .sbody .grp>.chips>.maddwrap.lead{margin-right:4px}
+.box .grp>.chips>.dash.recgap,.sheet .sbody .grp>.chips>.dash.recgap,.box .grp>.chips>.maddwrap.recgap,.sheet .sbody .grp>.chips>.maddwrap.recgap{margin-right:4px}
 .pdetail .kvtags .tlist{gap:6px;padding-right:2px;padding-bottom:2px}
 .pdetail .kvtags{row-gap:8px;overflow:visible}
 .pdetail .tlist,.pdetail .kvtags .v.tchips,.pdetail fieldset.box.mine,.box .grp,.sheet .sbody .grp,fieldset.box.mine{overflow:visible}
