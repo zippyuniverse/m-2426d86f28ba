@@ -240,7 +240,6 @@ function pill(t,kind){const on=(ui.tagSel||[]).includes(t);const rep=kind==='rep
  const lock=ui.tagEdit&&rep;
  const cls=['tpill',on?'on':'',rep?'rep':'',neg?'neg':'',lock?'lock':''].filter(Boolean).join(' ');
  return `<button type="button" class="${cls}" style="--gc:${col};--a3:${a3(col)}" data-a="tsel" data-t="${esc(t)}" data-k="${rep?'rep':'memo'}" aria-pressed="${on}" ${lock?'disabled':''}>${esc(t)}</button>`}
-function hookHtml(){const strings=[20,94,182,270,366].map(x=>`<i class="thook-s" style="left:calc(100% * ${x} / 390)"></i>`).join('');return `<div class="thook" aria-hidden="true"><div class="thook-b1"></div><div class="thook-b2"></div>${strings}<img class="thook-meats" src="art/hook_meats.svg" alt=""></div>`}
 function onTagPage(){const v=nav[nav.length-1];return !!(v&&v.v==='tags')}
 function commitTagMadd(inp,cancel){if(!inp||inp._done)return;inp._done=1;const g=inp.dataset.g;ui.memoAdd=null;ui.memoAddFresh=null;const v=cancel?'':(inp.value||'').trim().slice(0,20);if(v&&g&&g!=='생년'&&!isRepTag(v)&&!groupOf(v)){S.tagGone=S.tagGone.filter(x=>x!==v);S.customTags[g]=S.customTags[g]||[];if(!S.customTags[g].includes(v))S.customTags[g].push(v);save()}render('same')}
 function commitTagGadd(inp,cancel){if(!inp||inp._done)return;const name=cancel?'':(inp.value||'').trim().slice(0,10);if(!name){inp._done=1;ui.gadd=null;render('same');return}if(memoGroupList().some(g=>g.name===name||g.key===name)){toast('이미 있는 그룹이에요');return}inp._done=1;ui.gadd=null;const color=nextMemoColor();S.tagGroups.push({name,color});S.customTags[name]=[];save();render('same')}
@@ -248,7 +247,7 @@ function tags(){tagInit();const sel=ui.tagSel;const n=tagMatch(sel).length;const
  const chips=sel.map(t=>`<button type="button" class="tschip" data-a="tsel" data-t="${esc(t)}" aria-label="${esc(t)} 빼기">${esc(t)} <span aria-hidden="true">×</span></button>`).join('');
  const recent=S.tagRecent.filter(t=>!S.tagGone.includes(t)&&(isRepTag(t)||tagMine(t)));
  const editBtn=showEdit?`<button type="button" class="teditlink" data-a="${edit?'teditdone':'tedit'}">${edit?'편집 끝내기':'전체 편집'}</button>`:'';
- let h=`<div class="scr tagpage${sel.length?' hasbar':''}${showEdit?' has-tedit':''}"><div class="n112-band" aria-hidden="true"></div>${hookHtml()}<div class="hd"><div class="thd-top"><h1>태그</h1>${info('tags')}<span class="sp"></span>${saltChip()}</div>${editBtn}</div><p class="thlead">여러 개 고르면 모두 붙은 사람만 찾아요</p>
+ let h=`<div class="scr tagpage${sel.length?' hasbar':''}${showEdit?' has-tedit':''}"><div class="hd"><h1>태그</h1>${info('tags')}<span class="sp"></span>${saltChip()}</div>${editBtn}<p class="thlead">여러 개 고르면 모두 붙은 사람만 찾아요</p>
  <div class="tbox tbox-recent tbox-first"><div class="trecent"><b>최근 검색 태그</b><button type="button" class="tclearh" data-a="treclear" ${recent.length?'':'disabled'}>최근 기록 삭제</button></div>
  ${recent.length?`<div class="chips tpills">${recent.map(t=>pill(t)).join('')}</div>`:'<p class="thint">아직 검색한 태그가 없어요</p>'}</div>`;
  h+=`<div class="tbox tbox-memo"><div class="tsec"><b>메모 태그</b><span class="phsub"> · 나만 봐요</span></div>`;
