@@ -790,7 +790,7 @@ nav.tab button.vt:focus-visible{outline:2px solid #C9A96E;outline-offset:-4px;bo
 .saltpage .todaybar.full i,.saltpage .todaybar.full i.on{background:#12843A}
 .saltpage .today-msg{margin:6px 0 0;font-size:13px;font-weight:400;color:#525252;line-height:1.4}
 .saltpage .bal{display:flex;align-items:center;gap:10px;margin:16px 0 0;min-height:36px}
-.saltpage .bal img{width:36px;height:36px;flex:none;image-rendering:pixelated}
+.saltpage .bal img{width:32px;height:30px;flex:none;image-rendering:pixelated}
 .saltpage .bal .n{font-size:24px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
 .saltpage .bal .u{font-size:15px;font-weight:600}
 .saltpage h2{margin:0 0 10px;font-size:18px;font-weight:700}
