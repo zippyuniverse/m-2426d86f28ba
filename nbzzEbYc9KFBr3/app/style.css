@@ -860,8 +860,26 @@ nav.tab button.vt:focus-visible{outline:2px solid #C9A96E;outline-offset:-4px;bo
 .tagpage .tbox-memo .tgh{min-height:46px;padding:0;gap:8px}
 .tagpage .tbox-memo .tgh h2{font-size:14px;font-weight:700;line-height:18px;max-height:none;-webkit-line-clamp:unset}
 .tagpage .tbox-memo .tgh .gdot{width:12px;height:12px;border-radius:50%;border:2px solid #1a1a1a;box-sizing:border-box;background:var(--a3,var(--gc));flex:0 0 auto}
-.tagpage .tbox-memo .tcard>.tpills,.tagpage .tbox-memo .tcard>.tby>.tpills{gap:8px 6px;padding-right:2px;padding-bottom:2px;overflow:visible}
-.tagpage .tbox-rep .chips.tpills{gap:8px 6px;padding-right:2px;padding-bottom:2px;overflow:visible}
+.tagpage .tbox-memo .tcard>.tpills,
+.tagpage .tbox-memo .tcard>.tby>.tpills{
+  gap:0 6px;
+  padding-right:2px;
+  padding-bottom:5px; /* 기존 2 + 마지막 줄 margin-bottom -3 보정 */
+  overflow:visible;
+}
+.tagpage .tbox-memo .tcard>.tpills > *,
+.tagpage .tbox-memo .tcard>.tby>.tpills > *{
+  margin-bottom:-3px;
+}
+.tagpage .tbox-rep .chips.tpills{
+  gap:0 6px;
+  padding-right:2px;
+  padding-bottom:4px; /* 기존 2 + 마지막 줄 margin-bottom -2 보정 */
+  overflow:visible;
+}
+.tagpage .tbox-rep .chips.tpills > *{
+  margin-bottom:-2px;
+}
 
 /* 3) 공통 칩 — 태그 탭 (.tpill) */
 .tagpage .tpill,.wrep .tpill.rep{font-size:14px;font-weight:700;color:#1a1a1a;padding:0 13px}
