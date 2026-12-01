@@ -48,6 +48,7 @@ function callSalt(p){S.ptLog=S.ptLog||{};const d=kstDay();if(S.ptLog[p.id]===d)r
 function callSaltShown(p){S.ptLog=S.ptLog||{};if(S.ptLog[p.id]===kstDay())return 0;let n=3;if(!p.hold){const k=stage(p).k;if(k==='aging')n+=1;else if(k==='spoil')n+=2}return n}
 function firstEvalSalt(p){if(!((p.isNew&&!rated(p)&&!p.hold)||p.hold))return 0;S.firstEval=S.firstEval||{};if(S.firstEval[p.id])return 0;S.firstEval[p.id]=1;return giveSalt(1)}
 function saltBit(n){return n?' · 소금 +'+n:''}
+function eul(name){const c=String(name||'').charCodeAt(String(name||'').length-1);return (c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28===0)?'를':'을'}
 function save(){localStorage.setItem(KEY,JSON.stringify(S))}
 function dateOf(d){const x=new Date(BASE);x.setDate(x.getDate()+d);return x}
 function md(d){const x=dateOf(d);return (x.getMonth()+1)+'월 '+x.getDate()+'일'}
@@ -81,6 +82,7 @@ function searchAll(q){return S.people.filter(p=>matchPerson(p,q))}
 function searchAct(p){return p.hidden?'open':(!rated(p)||p.hold)?'write':'open'}
 function searchFlags(p){let h='';if(!rated(p)&&!p.hold)h+='<span class="pill st-none">평가 전</span>';if(p.hidden)h+='<span class="pill st-none">숨김</span>';return h}
 /* v22: 앱 설치 후 저장한 연락처만, 7일, 최근 저장 순 */function newOnes(){const ins=S.installDay??-Infinity;return visible().filter(p=>p.isNew&&!rated(p)&&!p.hold&&p.addedDay>=ins&&S.day-p.addedDay<7).sort((a,b)=>b.addedDay-a.addedDay||b.id-a.id)}
+function nwList(){const s=ui.nwSess;if(!s)return newOnes();const ins=S.installDay??-Infinity;return s.ids.map(id=>P(id)).filter(p=>!!p&&!p.hidden&&(s.done[p.id]||(p.isNew&&!rated(p)&&!p.hold&&p.addedDay>=ins&&S.day-p.addedDay<7)))}
 function todayList(){return visible().filter(p=>rated(p)&&!p.hold&&['today','aging','spoil'].includes(stage(p).k)).sort(sortFn)}
 function holdList(){return visible().filter(p=>p.hold).sort((a,b)=>(a.ratedDay??0)-(b.ratedDay??0)||a.id-b.id)}
 function byStage(k){return visible().filter(p=>rated(p)&&!p.hold&&stage(p).k==k).sort((a,b)=>(stage(b).d||0)-(stage(a).d||0))}
@@ -434,16 +436,17 @@ let sheetTY=0;
 document.addEventListener('touchstart',e=>{if(e.touches&&e.touches[0])sheetTY=e.touches[0].clientY},{passive:true});
 document.addEventListener('touchmove',e=>{if(!document.body.classList.contains('sheetlock'))return;const box=sheetScroller(e.target);const y=e.touches&&e.touches[0]?e.touches[0].clientY:sheetTY;const dy=y-sheetTY;sheetTY=y;if(!box){e.preventDefault();return}const max=box.scrollHeight-box.clientHeight;if(max<=1||(box.scrollTop<=0&&dy>0)||(box.scrollTop>=max-1&&dy<0))e.preventDefault()},{passive:false});
 document.addEventListener('wheel',e=>{if(!document.body.classList.contains('sheetlock'))return;const box=sheetScroller(e.target);if(!box){e.preventDefault();return}const max=box.scrollHeight-box.clientHeight;if(max<=1||(box.scrollTop<=0&&e.deltaY<0)||(box.scrollTop>=max-1&&e.deltaY>0))e.preventDefault()},{passive:false});
-function openSec(k,el){if(k=='fresh'||k=='aging'||k=='spoil'){goFridge(k,el);return}ui.sec=k;ui.secFocus=el&&el.closest?el.closest('button.sec')||el:el;drawSec()}
+function openSec(k,el){if(k=='fresh'||k=='aging'||k=='spoil'){goFridge(k,el);return}if(k==='nw')ui.nwSess={ids:newOnes().map(p=>p.id),done:{},last:null};ui.sec=k;ui.secFocus=el&&el.closest?el.closest('button.sec')||el:el;drawSec()}
 function drawSec(){const k=ui.sec;if(!k)return;const title={trim:'손질할 고기',nw:'새로 들어온 고기',hold:'판정 보류'}[k];
- const L=k=='trim'?todayList():k=='nw'?newOnes():holdList();let body='';
+ const L=k=='trim'?todayList():k=='nw'?nwList():holdList();let body='';
  if(!L.length)body='<div class="empty">아직 없어요</div>';
  else if(k=='trim')body=L.map(p=>{const s=stage(p);const src=cowSrc(p);
   const fly=s.k==='spoil'?` data-fly="s" data-fly-phase="${(L.indexOf(p)*2800)}"`:'';return `<div class="sline"><button type="button" class="who" data-a="open" data-id="${p.id}"><span class="tav"><img src="${src}" alt=""${fly}>${p.grade==null?'':stamp(p.grade)}</span><span class="grow"><span class="nm"><span class="nmt">${esc(p.name)}</span></span><span class="meta"><span class="pill st-${s.k}">${s.t}</span></span></span></button><button type="button" class="rb" data-a="call" data-t="전화" data-id="${p.id}">전화걸기</button><button type="button" class="btn-o" data-a="call" data-t="연락했어요" data-id="${p.id}">연락했어요</button></div>`}).join('');
- else if(k=='nw')body=L.map(p=>`<div class="sline"><button type="button" class="who" data-a="write" data-id="${p.id}"><span class="grow"><span class="meta"><b>NEW</b> · ${S.day==p.addedDay?'오늘':(S.day-p.addedDay)+'일 전'}</span><span class="nm"><span class="nmt">${esc(p.name)}</span></span></span></button><button type="button" class="go" data-a="write" data-id="${p.id}">등급 매기기 →</button></div>`).join('');
+ else if(k=='nw')body=L.map(p=>{const when=S.day==p.addedDay?'오늘':(S.day-p.addedDay)+'일 전';const d=ui.nwSess&&ui.nwSess.done[p.id];if(d)return `<div class="sline sline-done"><button type="button" class="who" data-a="open" data-id="${p.id}"><span class="grow"><span class="meta">${when}</span><span class="nm"><span class="nmt">${esc(p.name)}</span></span></span></button><button type="button" class="go" data-a="open" data-id="${p.id}">입력 완료 <span class="goarr">→</span></button></div>`;return `<div class="sline"><button type="button" class="who" data-a="write" data-id="${p.id}"><span class="grow"><span class="meta"><b>NEW</b> · ${when}</span><span class="nm"><span class="nmt">${esc(p.name)}</span></span></span></button><button type="button" class="go" data-a="write" data-id="${p.id}">등급 매기기 →</button></div>`}).join('');
  else body=L.map(p=>`<div class="sline"><button type="button" class="who" data-a="write" data-id="${p.id}"><img class="hface" src="emoji/hold.svg" alt=""><span class="grow"><span class="nm"><span class="nmt">${esc(p.name)}</span></span><span class="meta">${md(p.ratedDay)} 판정 보류</span></span></button><button type="button" class="go" data-a="write" data-id="${p.id}">등급 매기기 →</button></div>`).join('');
  const x='<button type="button" class="secx" data-a="sclose2" aria-label="닫기"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>';
- sheet(`<div class="sechead"><div class="sectitle"><h3 id="sec-title">${title} ${L.length}명</h3>${x}</div></div><div class="seclist">${body}</div>`);
+ let note='';if(k==='nw'&&ui.nwSess&&ui.nwSess.last!=null){const lp=P(ui.nwSess.last),ld=ui.nwSess.done[ui.nwSess.last];if(lp&&ld)note=`<div class="secbanner">${esc((ld.hold?lp.name+eul(lp.name)+' 판정 보류로 저장했어요':lp.name+' 평가를 저장했어요')+saltBit(ld.salt))}</div>`}
+ sheet(`<div class="sechead"><div class="sectitle"><h3 id="sec-title">${title} ${L.length}명</h3>${x}</div></div>${note}<div class="seclist">${body}</div>`);
  const sh=$('#sheet-root .sheet');if(sh){sh.classList.add('secsheet');sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');sh.setAttribute('aria-labelledby','sec-title');sh.tabIndex=-1}bindSwipe();
  if(sh&&!sh.contains(document.activeElement)){const b=sh.querySelector('.secx');if(b)b.focus({focusVisible:false})}}
 function bindSwipe(){const sh=$('#sheet-root .sheet');if(!sh||sh._sw)return;sh._sw=1;const list=sh.querySelector('.seclist');let y0=null;
@@ -514,7 +517,7 @@ document.addEventListener('click',e=>{if(ui._lp){ui._lp=0;e.preventDefault();e.s
  case 'info':if(el.dataset.k==='salt'){saltInfo();break}infoSheet(el.dataset.k);break;
  case 'salt':go({v:'salt'});break;
  case 'saltgo':{const k=el.dataset.k;if(k==='call'){nav=[{v:'shelf'}];render();openSec('trim');break}if(k==='first'){S.firstEval=S.firstEval||{};const nw=newOnes().filter(x=>!S.firstEval[x.id]).length,hd=holdList().filter(x=>!S.firstEval[x.id]).length;nav=[{v:'shelf'}];render();openSec(nw||!hd?'nw':'hold');break}if(k==='yeo')go({v:'settings'});break}
- case 'sclose':case 'sclose2':{const backEdit=ui.birthAdd==='edit'&&ui.ed;const drop=!!($('#sheet-root .sheet>.sfoot [data-a="edsave"]')&&ui.ed&&ui.ed.f==='memo');ui.birthAdd=null;closeSheet();if(backEdit)drawEdit();else{if(drop){ui.ed.drafts=[];ui.gadd=null;ui.memoAdd=null;ui.memoAddFresh=null}if(ui.w&&nav[nav.length-1]&&nav[nav.length-1].v=='write')render('same')}break}
+ case 'sclose':case 'sclose2':{const backEdit=ui.birthAdd==='edit'&&ui.ed;const drop=!!($('#sheet-root .sheet>.sfoot [data-a="edsave"]')&&ui.ed&&ui.ed.f==='memo');const dropNw=ui.sec==='nw';ui.birthAdd=null;closeSheet();if(dropNw)ui.nwSess=null;if(backEdit)drawEdit();else{if(drop){ui.ed.drafts=[];ui.gadd=null;ui.memoAdd=null;ui.memoAddFresh=null}if(ui.w&&nav[nav.length-1]&&nav[nav.length-1].v=='write')render('same')}break}
  case 'secret':taps=taps.filter(t=>Date.now()-t<1500);taps.push(Date.now());if(taps.length>=5){taps=[];testMenu()}break;
  case 'bell':go({v:'notifs'});break;
  case 'settings':go({v:'settings'});break;
@@ -544,7 +547,7 @@ document.addEventListener('click',e=>{if(ui._lp){ui._lp=0;e.preventDefault();e.s
  case 'wsave':{const gi=$('.gadd');if(gi&&commitGadd(gi,false,true)===false)break;const mi=$('.madd');if(mi)commitMadd(mi,false,true);const v=nav[nav.length-1],q=P(v.id),w=ui.w;flushDrafts(w.drafts);
   const salt=!w.hold&&w.grade!=null?firstEvalSalt(q):0;
   Object.assign(q,{hold:w.hold,grade:w.hold?null:w.grade,persona:w.hold?null:w.persona,cycle:w.hold?'auto':w.cycle,again:w.hold?null:w.again,memo:w.memo,rep:w.hold?[]:w.rep,priv:w.hold?false:w.priv,rel:w.rel||null,isNew:false,ratedDay:S.day});
-  S.firstWrite=false;save();const direct=shelfSec(ui.backSec)&&nav.length===2&&nav[0].v==='shelf'&&nav[1].v==='write';nav.pop();if(direct){render('back');reopenSec()}else{nav.push({v:'person',id:q.id});render('fade')}toast((w.hold?'판정 보류로 저장했어요':'평가를 저장했어요')+saltBit(salt));break}
+  S.firstWrite=false;save();const direct=shelfSec(ui.backSec)&&nav.length===2&&nav[0].v==='shelf'&&nav[1].v==='write';const nwBack=direct&&ui.backSec==='nw';if(nwBack){if(!ui.nwSess)ui.nwSess={ids:newOnes().map(p=>p.id),done:{},last:null};if(!ui.nwSess.ids.includes(q.id))ui.nwSess.ids.unshift(q.id);ui.nwSess.done[q.id]={hold:!!w.hold,salt};ui.nwSess.last=q.id}nav.pop();if(direct){render('back');reopenSec()}else{nav.push({v:'person',id:q.id});render('fade')}if(!nwBack)toast((w.hold?'판정 보류로 저장했어요':'평가를 저장했어요')+saltBit(salt));break}
  case 'call':{const t=el.dataset.t;const row=document.getElementById('r'+id);const sec=ui.sec;
   const doit=()=>{const sk=p.hold?'hold':stage(p).k;const got=t=='전화'?callSalt(p):0;p.contacts.push({day:S.day,t});save();render('same');
    let msg=t=='연락했어요'?'연락을 기록했어요':t+' 기록을 남겼어요'+saltBit(got);
