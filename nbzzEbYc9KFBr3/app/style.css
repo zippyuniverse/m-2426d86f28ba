@@ -355,8 +355,9 @@ html.vlock,html.vlock body{overflow:hidden}
 .vd .vback:active:before{background:rgba(255,255,255,.14)}
 .vd .vback:focus-visible{outline:2px solid #EDE7DA;outline-offset:2px}
 .vd .vtop h1{flex:none;text-align:left;margin:0;font-size:24px;font-weight:800;line-height:1.2;letter-spacing:0;padding-left:0;color:#EDE7DA}
-.vd .info{width:44px;height:44px;margin-left:-6px;margin-right:0;border:0;background:none;color:#8C8577;display:flex;align-items:center;justify-content:center}
-.vd .info{font-size:0}.vd .info:after{content:"i";font-size:.8rem;width:20px;height:20px;border:1.5px solid #6E685D;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#8C8577}
+.vd .info{width:22px;height:22px;margin-left:6px;margin-right:0;border:0;background:none;color:#8C8577;position:relative;font-size:9.1px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.vd .info:before{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
+.vd .info:after{content:"";position:absolute;left:50%;top:50%;width:15.4px;height:15.4px;transform:translate(-50%,-50%);border:1px solid #6E685D;border-radius:50%;box-sizing:border-box;pointer-events:none}
 .vd .testbar{background:none;color:#8C8577;font-size:.7rem;text-align:center;margin:2px 0 14px;padding:0;border:0}
 .vd h2{color:#EDE7DA}.vd .note,.vd .small{color:#A79F8E!important}.vd p{color:#D8D0C0}
 .vd .inp{color:#D8D0C0}.vd .inp input{background:#16140f;border-color:#3B3224;color:#EDE7DA}
